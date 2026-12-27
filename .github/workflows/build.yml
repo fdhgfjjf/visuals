@@ -1,5 +1,7 @@
 name: build
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: windows-latest
@@ -11,5 +13,7 @@ jobs:
         with: { gradle-version: '9.8.0' }
       - run: gradle build
       - run: jpackage --type app-image --name MyVisuals --input build/libs --main-jar MyVisuals-2.0.jar --main-class visuals.App --dest out
-      - uses: actions/upload-artifact@v4
-        with: { name: MyVisuals-exe, path: out }
+      - run: Compress-Archive -Path out/MyVisuals -DestinationPath MyVisuals-exe.zip
+      - run: gh release create "v2.0-${{ github.run_number }}" MyVisuals-exe.zip --title "MyVisuals" --notes "26.4.1"
+        env:
+          GH_TOKEN: ${{ github.token }}
