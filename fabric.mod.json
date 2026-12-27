@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "visuals",
+  "version": "2.0",
+  "name": "MyVisuals",
+  "environment": "client",
+  "entrypoints": { "client": ["visuals.VisualsMod"] },
+  "depends": { "minecraft": "26.4.x", "fabricloader": ">=0.20.0", "fabric-api": "*" }
+}
